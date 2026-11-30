@@ -179,7 +179,6 @@
     <orderEntry type="library" name="Deps: com.fasterxml.jackson.jakarta.rs/jackson-jakarta-rs-json-provider:2.15.3" level="project" />
     <orderEntry type="library" name="Deps: com.amazonaws/aws-java-sdk-ec2:1.11.22" level="project" />
     <orderEntry type="library" name="Deps: com.google.http-client/google-http-client:1.43.3" level="project" />
-    <orderEntry type="library" name="Deps: schnaq/hodgepodge:de1b57" level="project" />
     <orderEntry type="library" name="Deps: com.cognitect/transit-js:0.8.874" level="project" />
     <orderEntry type="library" name="Deps: io.methvin/directory-watcher:0.17.3" level="project" />
     <orderEntry type="library" name="Deps: org.imgscalr/imgscalr-lib:4.2" level="project" />

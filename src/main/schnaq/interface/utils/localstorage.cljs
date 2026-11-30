@@ -1,24 +1,32 @@
 (ns schnaq.interface.utils.localstorage
-  (:require [hodgepodge.core :refer [local-storage]]
+  (:require [cljs.reader :as reader]
             [re-frame.core :as rf]))
+
+;; Keys and values are stored as EDN strings (`pr-str`), the same format the
+;; former hodgepodge dependency used, so existing entries stay readable.
+
+(def ^:private local-storage
+  ;; Accessing localStorage throws when the browser blocks storage.
+  (try js/localStorage (catch :default _ nil)))
+
+(def ^:private deserialize
+  ;; Some views read on every render; parsing the same string twice is wasted work.
+  (memoize reader/read-string))
 
 (defn from-localstorage
   "Load specified key from localstorage, if localstorage is available."
   [key]
-  (when local-storage
-    (get local-storage key)))
+  (some-> local-storage (.getItem (pr-str key)) deserialize))
 
 ;; -----------------------------------------------------------------------------
 
 (rf/reg-fx
- ;; Associates a value into local-storage. Can be retrieved as EDN via get or get-in.
+ ;; Associates a value into local-storage. Can be retrieved as EDN via from-localstorage.
  :localstorage/assoc
  (fn [[key value]]
-   (when local-storage
-     (assoc! local-storage key value))))
+   (some-> local-storage (.setItem (pr-str key) (pr-str value)))))
 
 (rf/reg-fx
  :localstorage/dissoc
  (fn [key]
-   (when local-storage
-     (dissoc! local-storage key))))
+   (some-> local-storage (.removeItem (pr-str key)))))
