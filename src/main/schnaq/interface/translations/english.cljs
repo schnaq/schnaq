@@ -100,7 +100,7 @@
    :schnaq.moderation.configurations.disable-pro-con/explanation "When checked, users can no longer use the agree/disagree button. New posts will be handled as agreement."
    :schnaq.moderation.configurations.mods-mark-only/label "Only Moderators mark answers"
    :schnaq.moderation.configurations.mods-mark-only/explanation "When checked, only moderators are allowed to mark an answer as the correct one. Otherwise, everybody is able to do this."
-   :schnaq.moderation.configurations.mods-mark-only/beta "Only pro-users are allowed to change this setting. Upgrade your account, to have access."
+   :schnaq.moderation.configurations.mods-mark-only/beta "Only pro-users are allowed to change this setting. Contact us to get access."
    :schnaq.admin.focus/button "Put in focus"
    :schnaq.admin.focus.notification/title "Success"
    :schnaq.admin.focus.notification/body "The selected activation is now displayed to the other participants as the very first one."
@@ -489,7 +489,7 @@
    :user.notifications.mail-interval.success/body "You will now receive notifications according to your settings:"
 
    ;; Feature limits
-   :feature.limit.posts/alert "The maximum number of posts has been reached in this schnaq. The following person has created the schnaq and needs to upgrade to enable more posts:"
+   :feature.limit.posts/alert "The maximum number of posts has been reached in this schnaq. The following person has created the schnaq and can contact us to enable more posts:"
    :feature.limit.posts/alert-tooltip "The maximum number of posts has been reached in this schnaq."
 
    ;; Welcome
@@ -505,9 +505,6 @@
    :welcome.pro.features.schnaq/title "Get started!"
    :welcome.pro.features.schnaq/lead "You can now get the full potential out of your schnaqs. You now have analytics, activation options, word clouds and much more."
    :welcome.pro.features.schnaq/button "Go to your schnaqs"
-   :welcome.pro.features.subscription/title "Manage your subscription"
-   :welcome.pro.features.subscription/lead "You can manage your subscription at any time in your settings. If you have any problems or questions, feel free to contact us!"
-   :welcome.pro.features.subscription/button "Go to settings"
    :welcome.pro.features.themes/title "Your personal appearance"
    :welcome.pro.features.themes/lead "Give schnaq your personal touch! With your own themes, you can add your personal colors, logos and images so that they are displayed to participants."
    :welcome.pro.features.themes/button "Create your own theme"
