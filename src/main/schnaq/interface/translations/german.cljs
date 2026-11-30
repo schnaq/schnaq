@@ -99,7 +99,7 @@
    :schnaq.moderation.configurations.disable-pro-con/explanation "Aktivieren, um den Dafür/Dagegen Knopf nicht mehr anzuzeigen. Neue Beiträge werden als Zustimmung gewertet."
    :schnaq.moderation.configurations.mods-mark-only/label "Nur Moderator:innen Antworten markieren lassen"
    :schnaq.moderation.configurations.mods-mark-only/explanation "Wenn aktiviert, haben nur Moderator:innen die Möglichkeit Antworten als korrekt zu markieren."
-   :schnaq.moderation.configurations.mods-mark-only/beta "Nur Pro-Nutzer:innen können diese Einstellung verändern. Upgrade deinen Account auf den Pro Plan um Zugang zu erhalten."
+   :schnaq.moderation.configurations.mods-mark-only/beta "Nur Pro-Nutzer:innen können diese Einstellung verändern. Kontaktiere uns, um Zugang zu erhalten."
    :schnaq.admin.focus/button "In Fokus setzen"
    :schnaq.admin.focus.notification/title "Erfolgreich"
    :schnaq.admin.focus.notification/body "Die ausgewählte Aktivierung wird nun den anderen Teilnehmenden als allererstes angezeigt."
@@ -491,7 +491,7 @@
    :user.notifications.mail-interval.success/body "Du erhältst nun Benachrichtigungen gemäß deiner Einstellungen:"
 
    ;; Feature limits
-   :feature.limit.posts/alert "Die maximale Anzahl von Beiträgen wurde in diesem schnaq erreicht. Folgende Person hat den schnaq erstellt und muss ein Upgrade vornehmen, um weitere Beiträge zu aktivieren:"
+   :feature.limit.posts/alert "Die maximale Anzahl von Beiträgen wurde in diesem schnaq erreicht. Folgende Person hat den schnaq erstellt und kann sich bei uns melden, um weitere Beiträge zu aktivieren:"
    :feature.limit.posts/alert-tooltip "Die maximale Anzahl von Beiträgen für diesen schnaq."
 
    ;; Welcome user
@@ -507,9 +507,6 @@
    :welcome.pro.features.schnaq/title "Lege los!"
    :welcome.pro.features.schnaq/lead "Du kannst nun das volle Potenzial aus deinen schnaqs schöpfen. Dir stehen nun Analysen, Aktivierungsoptionen, Wortwolken und vieles mehr zur Verfügung."
    :welcome.pro.features.schnaq/button "Zu deinen schnaqs"
-   :welcome.pro.features.subscription/title "Abonnement verwalten"
-   :welcome.pro.features.subscription/lead "In deinen Einstellungen kannst du jederzeit das Abonnement verwalten. Solltest du Probleme oder Fragen haben, so kontaktiere uns gerne!"
-   :welcome.pro.features.subscription/button "Zu den Einstellungen"
    :welcome.pro.features.themes/title "Dein persönlicher Auftritt"
    :welcome.pro.features.themes/lead "Gib schnaq deine persönliche Note! Mit den eigenen Designs kannst du deine persönlichen Farben, Logos und Bilder einfügen, sodass sie den Teilnehmenden angezeigt werden."
    :welcome.pro.features.themes/button "Gestalte dein eigenes Design"

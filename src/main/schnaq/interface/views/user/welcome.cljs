@@ -72,13 +72,7 @@
         :routes.schnaqs/personal]]
       [:div.col-md-6.col-lg-4 [feature-themes]]
       [:div.col-md-6.col-lg-4 [feature-polls]]
-      [:div.col-md-6.col-lg-4 [feature-activation]]
-      [:div.col-md-6.col-lg-4
-       [next-step :sliders-h
-        (labels :welcome.pro.features.subscription/title)
-        (labels :welcome.pro.features.subscription/lead)
-        (labels :welcome.pro.features.subscription/button)
-        :routes.user.manage/account]]]
+      [:div.col-md-6.col-lg-4 [feature-activation]]]
      [:h3.pt-5.mt-md-5 (labels :welcome.pro/free-features)]
      [:div.row.pt-3
       [:div.col-md-6.col-lg-4 [feature-profile]]
