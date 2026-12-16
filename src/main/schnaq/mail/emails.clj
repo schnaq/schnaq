@@ -10,7 +10,10 @@
             [schnaq.links :as schnaq-links]
             [schnaq.mail.template :as template]
             [schnaq.sentry :as sentry]
-            [taoensso.timbre :as log]))
+            [taoensso.timbre :as log])
+  (:import (com.sun.mail.smtp SMTPAddressFailedException SMTPSendFailedException SMTPSenderFailedException)
+           (com.sun.mail.util MailConnectException)
+           (java.io IOException)))
 
 (def ^:private email-config->env-var
   {:sender-address "EMAIL_SENDER_ADDRESS"
@@ -40,7 +43,18 @@
                      :port (:sender-port config/email)
                      :ssl true
                      :user (:sender-username config/email)
-                     :pass (:sender-password config/email)})
+                     :pass (:sender-password config/email)
+                     ;; javax.mail waits forever by default. Values must be
+                     ;; strings, other number types are silently ignored.
+                     :connectiontimeout "10000"
+                     :timeout "30000"
+                     :writetimeout "30000"})
+
+(def ^:private max-send-attempts 3)
+
+(def ^:private retry-backoff-ms
+  "Pause before the n-th retry."
+  [2000 5000])
 
 (def ^:private missing-config-logged? (atom false))
 
@@ -70,6 +84,49 @@
   [result]
   (zero? (:code result 99)))
 
+(defn- smtp-return-code
+  "Return code of an SMTP rejection, -1 if the server closed the connection."
+  [exception]
+  (condp instance? exception
+    SMTPSendFailedException (.getReturnCode ^SMTPSendFailedException exception)
+    SMTPAddressFailedException (.getReturnCode ^SMTPAddressFailedException exception)
+    SMTPSenderFailedException (.getReturnCode ^SMTPSenderFailedException exception)
+    nil))
+
+(defn- transient-error?
+  [exception]
+  (let [code (smtp-return-code exception)]
+    (or (instance? MailConnectException exception)
+        (instance? IOException exception)
+        (and code (or (neg? code) (<= 400 code 499))))))
+
+(defn transient-mail-failure?
+  "True if sending may succeed when tried again: dropped or timed out
+  connections (e.g. `[EOF]`) and temporary `4xx` rejections. Permanent errors
+  like `5xx` or failed authentication are not retried."
+  [exception]
+  (boolean (some transient-error? (take-while some? (iterate ex-cause exception)))))
+
+(defn send-with-retry
+  "Call `send-fn` up to `max-send-attempts` times as long as it throws a
+  transient mail failure. Rethrows the last exception otherwise."
+  ([send-fn] (send-with-retry send-fn #(Thread/sleep (long %))))
+  ([send-fn sleep-fn]
+   (loop [attempt 1]
+     (let [outcome (try
+                     {:result (send-fn)}
+                     (catch Exception e
+                       (if (and (< attempt max-send-attempts) (transient-mail-failure? e))
+                         {:retry e}
+                         (throw e))))]
+       (if-let [e (:retry outcome)]
+         (do
+           (log/warn (format "Sending mail failed transiently (attempt %d/%d): %s"
+                             attempt max-send-attempts (ex-message e)))
+           (sleep-fn (get retry-backoff-ms (dec attempt) (peek retry-backoff-ms)))
+           (recur (inc attempt)))
+         (:result outcome))))))
+
 (>defn- send-mail-with-custom-body
   "Sends a single mail to a recipient with a passed body."
   [title recipient body]
@@ -77,10 +134,11 @@
   (if (mail-configured?)
     (if (valid-mail recipient)
       (try
-        (let [result (send-message conn {:from (:sender-address config/email)
-                                         :to recipient
-                                         :subject title
-                                         :body body})]
+        (let [result (send-with-retry
+                      #(send-message conn {:from (:sender-address config/email)
+                                           :to recipient
+                                           :subject title
+                                           :body body}))]
           (if (postal-send-success? result)
             (do
               (log/info "Sent mail to" recipient)
